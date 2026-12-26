@@ -2,6 +2,10 @@
 
 The [Teensy 2.0 sketch](ShortCutTranslator/ShortCutTranslator.ino) reads one byte at a time from `Serial1` at 9600 8N1. Uppercase `P` sends **Alt+P** and uppercase `S` sends **Ctrl+Alt+S**. Each press gets a separate release report. All other bytes are ignored.
 
+Read [How `void loop()` works](loop-explained.md) for a step-by-step walkthrough of the sketch, including a flowchart and an example input sequence.
+
+The general project description can be found [here](teensy-rs232-usb-keyboard.md).
+
 ## Build
 
 Install [Teensy support for Arduino](https://www.pjrc.com/teensy/td_download.html) and open `ShortCutTranslator/ShortCutTranslator.ino`. Select **Teensy 2.0**, **16 MHz** for the standard 5 V board, and **Keyboard + Mouse + Joystick** under USB Type. Click **Verify** to compile.
