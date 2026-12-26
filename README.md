@@ -24,10 +24,12 @@ The sketch clears the UART buffer while USB is unavailable and once more when it
 
 ## Test without hardware
 
-The C++ test runs the sketch with simulated UART and keyboard objects. It checks all byte values, repeated commands, idle periods and USB reconnects. With a desktop C++ compiler in PowerShell, run
+In the VS Code PowerShell terminal, run this from the repository root.
 
 ```powershell
-New-Item -ItemType Directory -Force build | Out-Null
-g++ -std=c++11 -Wall -Wextra tests/bridge_test.cpp -o build/bridge_test.exe
-.\build\bridge_test.exe
+.\test.cmd
 ```
+
+The script compiles and runs the sketch with simulated UART and keyboard objects. It checks all byte values, repeated commands, idle periods and USB reconnects. A successful run prints `Bridge tests passed.` The first build can take a minute while Zig builds its C++ libraries.
+
+The script uses `.tools\zig\zig.exe` if present, then looks for `g++` or `zig` on PATH. The local compiler is excluded from Git. On a fresh checkout without a compiler, download [Zig 0.14.1 for Windows x86_64](https://ziglang.org/download/0.14.1/zig-x86_64-windows-0.14.1.zip) and extract the contents of the archive's top-level folder into `.tools\zig\` so that `zig.exe` and `lib\` sit together there.
